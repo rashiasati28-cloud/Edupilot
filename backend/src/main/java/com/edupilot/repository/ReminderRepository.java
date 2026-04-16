@@ -14,6 +14,8 @@ public interface ReminderRepository extends JpaRepository<Reminder, Long> {
   @EntityGraph(attributePaths = "user")
   List<Reminder> findByUserIdAndReminderTimeAfterOrderByReminderTimeAsc(Long userId, LocalDateTime now);
 
+  boolean existsByUserIdAndTitleIgnoreCaseAndReminderTime(Long userId, String title, LocalDateTime reminderTime);
+
   @Override
   @EntityGraph(attributePaths = "user")
   Optional<Reminder> findById(Long id);

@@ -28,6 +28,9 @@
     .stat::after{content:"";position:absolute;top:-12px;right:-12px;width:58px;height:58px;border-radius:50%;background:rgba(79,142,247,.24);filter:blur(16px)}
     button,input,select,textarea{font-family:'Sora',sans-serif;color:var(--text);background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:10px;transition:.2s ease}
     input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,142,247,.15)}
+    select,option{background-color:#1e293b;color:#fff}
+    select{color-scheme:dark}
+    option:hover,option:focus,option:active,option:checked{background-color:#334155;color:#fff}
     button{cursor:pointer}.btn-primary{background:var(--accent);border-color:transparent}.btn-primary:hover{transform:translateY(-1px)}.btn-ghost{background:transparent}.btn-danger{background:rgba(248,113,113,.15);color:var(--danger);border-color:rgba(248,113,113,.3)}
     .badge{padding:3px 8px;border-radius:999px;font-size:.72rem}.b-high{background:rgba(248,113,113,.16);color:var(--danger)}.b-medium{background:rgba(251,146,60,.16);color:var(--accent4)}.b-low{background:rgba(52,211,153,.16);color:var(--success)}.b-sub{background:rgba(79,142,247,.14);color:var(--accent)}.b-date{background:rgba(167,139,250,.14);color:var(--accent2)}
     .item{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px}.task-row{display:flex;gap:8px;align-items:center}
@@ -43,7 +46,7 @@
     .how-step{display:flex;gap:12px}.step-num{width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-weight:700}.pro{border-color:rgba(79,142,247,.45)}
     .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px;z-index:60}.modal-overlay.show{display:flex}.modal{width:min(480px,95vw);max-height:85vh;overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;animation:fadeUp .2s ease}
     .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-    .toast{position:fixed;right:18px;bottom:18px;display:none;z-index:80;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px}.toast.show{display:block;animation:slideIn .2s ease}.toast.success{border-color:var(--success)}.toast.error{border-color:var(--danger)}.toast.info{border-color:var(--accent)}
+    .toast{position:fixed;right:18px;bottom:18px;display:none;z-index:80;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;box-shadow:0 12px 32px rgba(0,0,0,.28)}.toast.show{display:block;animation:slideIn .2s ease}.toast.success{border-color:var(--success)}.toast.error{border-color:var(--danger)}.toast.info{border-color:var(--accent)}.toast.reminder{background:linear-gradient(135deg,rgba(30,41,59,.96),rgba(15,23,42,.96));border-color:var(--accent4)}
     .skeleton-item{padding:12px 16px;border-radius:10px;border:1px solid var(--border);margin-bottom:8px;background:var(--card2)}
     .skeleton-line{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--border) 25%,var(--card) 50%,var(--border) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;margin-bottom:8px}
     .skeleton-line.wide{width:75%}.skeleton-line.narrow{width:40%}.error-state{text-align:center;padding:40px 20px;color:var(--muted)}
@@ -59,7 +62,7 @@
     .auth-tabs button{border-radius:9px;padding:10px 12px;background:transparent}
     .auth-tabs button.active{background:linear-gradient(135deg,var(--accent),#6ca2ff);border-color:transparent;color:#fff;font-weight:600}
     .auth-row{display:grid;gap:11px}
-    .auth-row input,.auth-row select{height:44px;border-radius:10px;background:rgba(255,255,255,.05)}
+    .auth-row input,.auth-row select{height:44px;border-radius:10px;background:#1e293b;color:#fff;border:1px solid var(--border)}
     .auth-row .btn-primary{height:44px;border-radius:10px;font-weight:700;background:linear-gradient(135deg,var(--accent),#6ca2ff)}
     .auth-row .btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
     .auth-msg{min-height:20px;font-size:.84rem;color:var(--muted);margin-top:8px}
@@ -121,9 +124,9 @@
     </div>
   </main>
 
-  <div id="taskModal" class="modal-overlay"><div class="modal"><div class="modal-head"><strong>+ Add Task</strong><button class="btn-ghost" data-close="taskModal">✕</button></div><input id="taskTitle" placeholder="Task Title" /><select id="taskPriority"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select><input id="taskDue" type="date" /><input id="taskTime" type="number" step="0.5" placeholder="Est. Time in hours" /><textarea id="taskNotes" rows="3" placeholder="Notes / Description"></textarea><div class="grid grid-2"><button class="btn-ghost" data-close="taskModal">Cancel</button><button id="saveTaskBtn" class="btn-primary">Add Task</button></div></div></div>
-  <div id="noteModal" class="modal-overlay"><div class="modal"><div class="modal-head"><strong>+ New Note</strong><button class="btn-ghost" data-close="noteModal">✕</button></div><input id="noteTitle" placeholder="Title" /><select id="noteCategory"><option>Lecture Notes</option><option>Summary</option><option>Formula Sheet</option><option>Todo</option><option>Research</option><option>Other</option></select><textarea id="noteContent" rows="6" placeholder="Content"></textarea><div class="grid grid-2"><button class="btn-ghost" data-close="noteModal">Cancel</button><button id="saveNoteBtn" class="btn-primary">Save Note</button></div></div></div>
-  <div id="ttModal" class="modal-overlay"><div class="modal"><div class="modal-head"><strong id="ttTitle">📅 Slot</strong><button class="btn-ghost" data-close="ttModal">✕</button></div><input id="ttSubject" placeholder="Subject/Class name" /><input id="ttTeacher" placeholder="Teacher" /><input id="ttRoom" placeholder="Room" /><select id="ttColor"><option value="rgba(79,142,247,.25)|#4f8ef7">Blue</option><option value="rgba(52,211,153,.25)|#34d399">Green</option><option value="rgba(251,146,60,.25)|#fb923c">Orange</option><option value="rgba(167,139,250,.25)|#a78bfa">Purple</option><option value="rgba(244,114,182,.25)|#f472b6">Pink</option></select><div class="grid grid-3"><button class="btn-ghost" data-close="ttModal">Cancel</button><button id="clearTtBtn" class="btn-danger">Clear</button><button id="saveTtBtn" class="btn-primary">Save</button></div></div></div>
+  <div id="taskModal" class="modal-overlay"><div class="modal"><div class="modal-head"><strong id="taskModalTitle">+ Add Task</strong><button class="btn-ghost" data-close="taskModal">✕</button></div><select id="taskAssignedStudent" class="hidden"><option value="">Select Student</option></select><input id="taskTitle" placeholder="Task Title" /><select id="taskPriority"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select><input id="taskDue" type="date" /><input id="taskTime" type="number" step="0.5" placeholder="Est. Time in hours" /><textarea id="taskNotes" rows="3" placeholder="Notes / Description"></textarea><div class="grid grid-2"><button class="btn-ghost" data-close="taskModal">Cancel</button><button id="saveTaskBtn" class="btn-primary">Add Task</button></div></div></div>
+  <div id="noteModal" class="modal-overlay"><div class="modal"><div class="modal-head"><strong>+ New Note</strong><button class="btn-ghost" data-close="noteModal">✕</button></div><input id="noteTitle" placeholder="Title" /><textarea id="noteContent" rows="6" placeholder="Content"></textarea><div class="grid grid-2"><button class="btn-ghost" data-close="noteModal">Cancel</button><button id="saveNoteBtn" class="btn-primary">Save Note</button></div></div></div>
+  <div id="ttModal" class="modal-overlay"><div class="modal"><div class="modal-head"><strong id="ttTitle">📅 Slot</strong><button class="btn-ghost" data-close="ttModal">✕</button></div><input id="ttSubject" placeholder="Subject/Class name" /><select id="ttTeacherId"><option value="">Select Teacher</option></select><input id="ttRoom" placeholder="Room" /><select id="ttColor"><option value="rgba(79,142,247,.25)|#4f8ef7">Blue</option><option value="rgba(52,211,153,.25)|#34d399">Green</option><option value="rgba(251,146,60,.25)|#fb923c">Orange</option><option value="rgba(167,139,250,.25)|#a78bfa">Purple</option><option value="rgba(244,114,182,.25)|#f472b6">Pink</option></select><div class="grid grid-3"><button class="btn-ghost" data-close="ttModal">Cancel</button><button id="clearTtBtn" class="btn-danger">Clear</button><button id="saveTtBtn" class="btn-primary">Save</button></div></div></div>
   <div id="reminderModal" class="modal-overlay"><div class="modal"><div class="modal-head"><strong>🔔 Set Reminder</strong><button class="btn-ghost" data-close="reminderModal">✕</button></div><input id="remTitle" placeholder="Title" /><div class="grid grid-2"><input id="remDate" type="date" /><input id="remTime" type="time" /></div><select id="remType"><option value="exam">📝 Exam</option><option value="assignment">📚 Assignment</option><option value="class">🏫 Class</option><option value="general">🔔 General</option></select><div class="grid grid-2"><button class="btn-ghost" data-close="reminderModal">Cancel</button><button id="saveReminderBtn" class="btn-primary">Set Reminder</button></div></div></div>
   <div id="toast" class="toast"></div>
 
@@ -131,6 +134,7 @@
     "use strict";
     const normalizeApiBase=value=>(value||"http://localhost:8087").trim().replace(/\/api$/,"").replace(/\/$/,"");
     const API_BASE=normalizeApiBase(window.API_BASE||localStorage.getItem("ep_api_base")||"http://localhost:8087");
+    const TIMETABLE_DEFAULT_COLOR="rgba(79,142,247,.25)|#4f8ef7";
     const getAuthData=()=>JSON.parse(localStorage.getItem("ep_auth")||"null");
     const getToken=()=>{
       const auth=getAuthData();
@@ -154,10 +158,25 @@
       localStorage.setItem("ep_user",JSON.stringify(user));
       localStorage.setItem("ep_current_user",JSON.stringify(user));
     };
-    const localReminders=()=>JSON.parse(localStorage.getItem("ep_reminders")||"[]");
-    const saveLocalReminders=(data)=>localStorage.setItem("ep_reminders",JSON.stringify(data));
     const reminderTypeFromDescription=desc=>["exam","assignment","class","general"].includes((desc||"").toLowerCase())?(desc||"").toLowerCase():"general";
-    const mapReminderRow=r=>({id:r.id,title:r.title,remindDate:String(r.reminderTime||"").slice(0,10),remindTime:String(r.reminderTime||"").slice(11,16),type:reminderTypeFromDescription(r.description),description:r.description||"",createdAt:r.createdAt||null});
+    const normalizeReminderRecord=r=>{
+      const rawDateTime=String(r?.dateTime||r?.reminderTime||"").trim();
+      const remindDate=String(r?.remindDate||rawDateTime.slice(0,10)||"").trim();
+      const remindTime=String(r?.remindTime||rawDateTime.slice(11,16)||"").trim();
+      const dateTime=remindDate&&remindTime?`${remindDate}T${remindTime}:00`:rawDateTime;
+      return {
+        ...r,
+        remindDate,
+        remindTime,
+        dateTime,
+        type:reminderTypeFromDescription(r?.description||r?.type),
+        description:r?.description||r?.type||"",
+        createdAt:r?.createdAt||null
+      };
+    };
+    const localReminders=()=>JSON.parse(localStorage.getItem("ep_reminders")||"[]").map(normalizeReminderRecord);
+    const saveLocalReminders=(data)=>localStorage.setItem("ep_reminders",JSON.stringify((data||[]).map(normalizeReminderRecord)));
+    const mapReminderRow=r=>normalizeReminderRecord({id:r.id,title:r.title,description:r.description||"",reminderTime:r.reminderTime,createdAt:r.createdAt||null});
     const showMsg=(m,isErr=false)=>{const el=$("authMsg");el.textContent=m;el.style.color=isErr?"var(--danger)":"var(--success)";};
     const showApp=()=>{$("authScreen").classList.add("hidden");$("appSidebar").classList.remove("hidden");$("appMain").classList.remove("hidden");$("mobileBackdrop").classList.remove("hidden");};
     const showAuth=()=>{$("authScreen").classList.remove("hidden");$("appSidebar").classList.add("hidden");$("appMain").classList.add("hidden");$("mobileBackdrop").classList.add("hidden");};
@@ -189,6 +208,8 @@
     function navigateRoleDashboard(){
       const role=getUserRole();
       applyRoleVisibility();
+      startReminderMonitor();
+      syncReminderNotifications();
       navigate("dashboard");
       toast(role==="TEACHER"?"Teacher dashboard loaded":"Student dashboard loaded","info");
     }
@@ -258,8 +279,10 @@
           }
           const uid=getUserId();
           if(!uid) throw new Error("Missing user id in auth response.");
-          const rows=await apiFetch("GET",`/tasks/user/${uid}`);
-          let mapped=(rows||[]).map(t=>({id:t.id,title:t.title,description:t.description||"",priority:(t.priority||"MEDIUM").toLowerCase(),status:t.completed?"done":"pending",dueDate:t.deadline?String(t.deadline).slice(0,10):null,estHours:null,subjectName:"General"}));
+          const role=getUserRole();
+          const path=role==="STUDENT"?`/tasks/student/${uid}`:role==="TEACHER"?`/tasks/teacher/${uid}`:`/tasks/user/${uid}`;
+          const rows=await apiFetch("GET",path);
+          let mapped=(rows||[]).map(t=>({id:t.id,title:t.title,description:t.description||"",priority:(t.priority||"MEDIUM").toLowerCase(),status:t.completed?"done":"pending",dueDate:t.deadline?String(t.deadline).slice(0,10):null,estHours:null,subjectName:"General",assignedToId:t.assignedToId||null,assignedToName:t.assignedToName||"",createdById:t.createdById||null,createdByName:t.createdByName||""}));
           if(f.priority) mapped=mapped.filter(t=>t.priority===f.priority);
           return mapped;
         },
@@ -270,11 +293,23 @@
             localStorage.setItem("ep_tasks",JSON.stringify(local));
             return d;
           }
+          if(getUserRole()==="TEACHER"){
+            const uid=getUserId();
+            if(!uid) throw new Error("Missing user id in auth response.");
+            if(!d.studentId) throw new Error("Select a student before assigning a task.");
+            const response=await apiFetch("POST","/tasks/assign",{teacherId:uid,studentId:Number(d.studentId),title:d.title,description:d.description||"",priority:(d.priority||"medium").toUpperCase(),deadline:d.dueDate?`${d.dueDate}T09:00:00`:null});
+            console.log("Task response:", response);
+            return response;
+          }
           const payload={title:d.title,description:d.description||"",priority:(d.priority||"medium").toUpperCase(),deadline:d.dueDate?`${d.dueDate}T09:00:00`:null,assignedTo:getUserId()};
           // Use self-task endpoint so STUDENT login can create tasks.
           const uid=getUserId();
           if(!uid) throw new Error("Missing user id in auth response.");
           return apiFetch("POST",`/tasks/user/${uid}/self`,payload);
+        },
+        getForStudent:async(studentId)=>{
+          const rows=await apiFetch("GET",`/tasks/student/${studentId}`);
+          return (rows||[]).map(t=>({id:t.id,title:t.title,description:t.description||"",priority:(t.priority||"MEDIUM").toLowerCase(),status:t.completed?"done":"pending",dueDate:t.deadline?String(t.deadline).slice(0,10):null,assignedToId:t.assignedToId||null,assignedToName:t.assignedToName||"",createdById:t.createdById||null,createdByName:t.createdByName||""}));
         },
         update:(id,d)=>apiFetch("PUT",`/tasks/${id}`,d),
         toggle:async(id)=>{
@@ -294,6 +329,25 @@
           return apiFetch("DELETE",`/tasks/${id}`);
         }
       },
+      teacher:{
+        getStudents:async()=>{
+          const uid=getUserId();
+          if(!uid) throw new Error("Missing user id in auth response.");
+          return apiFetch("GET",`/teacher/${uid}/students`);
+        },
+        assignStudent:async(studentId)=>{
+          const uid=getUserId();
+          if(!uid) throw new Error("Missing user id in auth response.");
+          return apiFetch("POST",`/teacher/${uid}/assign-student/${studentId}`);
+        }
+      },
+      student:{
+        getTeachers:async()=>{
+          const uid=getUserId();
+          if(!uid) throw new Error("Missing user id in auth response.");
+          return apiFetch("GET",`/student/${uid}/teachers`);
+        }
+      },
       notes:{
         getAll:async(s="")=>{
           if(!getToken()){
@@ -303,12 +357,12 @@
           }
           const uid=getUserId();
           if(!uid) throw new Error("Missing user id in auth response.");
-          const rows=await apiFetch("GET",`/notes/user/${uid}`);let mapped=(rows||[]).map(n=>({id:n.id,title:n.title,content:n.content,category:"Lecture Notes",subjectName:"General",createdAt:n.createdAt}));if(s){const q=s.toLowerCase();mapped=mapped.filter(n=>`${n.title} ${n.content}`.toLowerCase().includes(q));}return mapped;
+          const rows=await apiFetch("GET",`/notes/user/${uid}`);let mapped=(rows||[]).map(n=>({id:n.id,title:n.title,content:n.content,createdAt:n.createdAt}));if(s){const q=s.toLowerCase();mapped=mapped.filter(n=>`${n.title} ${n.content}`.toLowerCase().includes(q));}return mapped;
         },
         create:(d)=>{
           if(!getToken()){
             const local=JSON.parse(localStorage.getItem("ep_notes")||"[]");
-            local.unshift({id:Date.now(),title:d.title,content:d.content,category:d.category||"Lecture Notes",subjectName:"General",createdAt:new Date().toISOString()});
+            local.unshift({id:Date.now(),title:d.title,content:d.content,createdAt:new Date().toISOString()});
             localStorage.setItem("ep_notes",JSON.stringify(local));
             return Promise.resolve(d);
           }
@@ -328,11 +382,11 @@
       },
       reminders:{
         getAll:async()=>{
-          if(!getToken()) return localReminders();
+          if(!getToken()) return setReminderStore(localReminders());
           const uid=getUserId();
           if(!uid) throw new Error("Missing user id in auth response.");
           const rows=await apiFetch("GET",`/reminders/user/${uid}`);
-          return (rows||[]).map(mapReminderRow);
+          return setReminderStore((rows||[]).map(mapReminderRow));
         },
         getUpcoming:async()=>{
           if(!getToken()) return localReminders().filter(r=>`${r.remindDate||""}T${r.remindTime||"00:00"}`>=new Date().toISOString().slice(0,16));
@@ -365,22 +419,30 @@
         get:async()=>{
           if(!getToken()){
             const local=JSON.parse(localStorage.getItem("ep_timetable")||"{}");
-            return Object.entries(local).map(([k,v])=>{const [dayOfWeek,timeSlot]=k.split("|");return{dayOfWeek,timeSlot,subjectName:v.subject||"",teacher:v.teacher||"",room:v.room||"",color:v.color||"rgba(79,142,247,.25)|#4f8ef7"};});
+            return Object.entries(local).map(([k,v])=>{const [dayOfWeek,timeSlot]=k.split("|");return{dayOfWeek,timeSlot,subjectName:v.subject||"",teacher:v.teacher||"",teacherId:v.teacherId||"",room:v.room||"",color:v.color||TIMETABLE_DEFAULT_COLOR};});
           }
           const uid=getUserId();
           if(!uid) throw new Error("Missing user id in auth response.");
-          const rows=await apiFetch("GET",`/timetable/student/${uid}`);return (rows||[]).map(r=>({dayOfWeek:(r.dayOfWeek||"").charAt(0)+(r.dayOfWeek||"").slice(1).toLowerCase(),timeSlot:String(r.startTime||"09:00").slice(0,5).replace(/^0/,""),subjectName:r.subject||"",teacher:r.teacher?.fullName||"",room:r.room||"",color:"rgba(79,142,247,.25)|#4f8ef7"}));
+          const rows=await apiFetch("GET",`/timetable/student/${uid}`);
+          return (rows||[]).map(r=>{
+            const colorRaw=r.color!=null&&String(r.color).trim()!==""?String(r.color).trim():TIMETABLE_DEFAULT_COLOR;
+            return{dayOfWeek:(r.dayOfWeek||"").charAt(0)+(r.dayOfWeek||"").slice(1).toLowerCase(),timeSlot:String(r.startTime||"09:00").slice(0,5).replace(/^0/,""),subjectName:r.subject||"",teacher:r.teacherName||"",teacherId:r.teacherId||"",room:"",color:colorRaw};
+          });
         },
         save:(d)=>{
           if(!getToken()){
             const local=JSON.parse(localStorage.getItem("ep_timetable")||"{}");
-            local[`${d.dayOfWeek}|${d.timeSlot}`]={subject:d.subjectName,teacher:d.teacher,room:d.room,color:d.color};
+            const teacherId=String(d.teacherId||"");
+            const teacherName=cacheTeachers.find(t=>String(t.id)===teacherId)?.fullName||"";
+            local[`${d.dayOfWeek}|${d.timeSlot}`]={subject:d.subjectName,teacher:teacherName,teacherId,room:d.room,color:d.color};
             localStorage.setItem("ep_timetable",JSON.stringify(local));
             return Promise.resolve(d);
           }
           const uid=getUserId();
           if(!uid) throw new Error("Missing user id in auth response.");
-          return apiFetch("POST",`/timetable/student/${uid}/self`,{dayOfWeek:d.dayOfWeek.toUpperCase(),subject:d.subjectName,startTime:`${d.timeSlot.padStart(5,"0")}:00`,endTime:`${String(Number(d.timeSlot.split(":")[0])+1).padStart(2,"0")}:00:00`});
+          const colorToken=(d.color&&String(d.color).trim())||TIMETABLE_DEFAULT_COLOR;
+          const teacherId=d.teacherId?Number(d.teacherId):null;
+          return apiFetch("POST",`/timetable/student/${uid}/self`,{dayOfWeek:d.dayOfWeek.toUpperCase(),subject:d.subjectName,startTime:`${d.timeSlot.padStart(5,"0")}:00`,endTime:`${String(Number(d.timeSlot.split(":")[0])+1).padStart(2,"0")}:00:00`,color:colorToken,teacherId:teacherId||null});
         },
         delete:async(day,slot)=>{
           if(!getToken()){delete cacheTT[`${day}|${slot}`];return true;}
@@ -398,25 +460,111 @@
           return true;
         }
       },
-      focus:{getAll:async()=>JSON.parse(localStorage.getItem("ep_sessions")||"[]"),save:async(d)=>{const all=JSON.parse(localStorage.getItem("ep_sessions")||"[]");all.push({...d,id:Date.now()});localStorage.setItem("ep_sessions",JSON.stringify(all));return d;}},
-      analytics:{get:async()=>{const tasks=await API.tasks.getAll();const notes=await API.notes.getAll();const sessions=await API.focus.getAll();const dueToday=tasks.filter(t=>t.status!=="done"&&t.dueDate===todayStr()).length;const done=tasks.filter(t=>t.status==="done").length;const focus=sessions.filter(s=>s.sessionDate===todayStr()).reduce((a,b)=>a+(b.durationMin||0),0);return{dueTodayTasks:dueToday,doneTasks:done,todayFocusMin:focus,totalNotes:notes.length,totalTasks:tasks.length,completionRate:tasks.length?(done/tasks.length*100):0};}}
+      focus:{
+        getAll:async()=>{
+          if(!getToken()){
+            return JSON.parse(localStorage.getItem("ep_sessions")||"[]");
+          }
+          const uid=getUserId();
+          if(!uid) throw new Error("Missing user id in auth response.");
+          const rows=await apiFetch("GET",`/focus-time/user/${uid}`);
+          return (rows||[]).map(s=>({id:s.id,sessionName:s.sessionName||"Focus",durationMin:s.durationMin||0,sessionDate:String(s.sessionDate||"").slice(0,10)}));
+        },
+        save:async(d)=>{
+          if(!getToken()){
+            const all=JSON.parse(localStorage.getItem("ep_sessions")||"[]");
+            all.push({...d,id:Date.now()});
+            localStorage.setItem("ep_sessions",JSON.stringify(all));
+            return d;
+          }
+          const uid=getUserId();
+          if(!uid) throw new Error("Missing user id in auth response.");
+          const payload={userId:uid,sessionDate:d.sessionDate||todayStr(),durationMin:Math.max(1,Math.round(Number(d.durationMin||0))),sessionName:d.sessionName||"Focus"};
+          return apiFetch("POST","/focus-time",payload);
+        }
+      },
+      analytics:{get:async()=>{const tasks=await API.tasks.getAll();const notes=await API.notes.getAll();const sessions=await API.focus.getAll();console.log("Tasks:",tasks);console.log("Focus sessions:",sessions);const dueToday=tasks.filter(t=>t.status!=="done"&&t.dueDate===todayStr()).length;const done=tasks.filter(t=>t.status==="done").length;const focus=sessions.filter(s=>s.sessionDate===todayStr()).reduce((a,b)=>a+(b.durationMin||0),0);console.log("Completed:",done);console.log("Focus time:",focus);return{dueTodayTasks:dueToday,doneTasks:done,todayFocusMin:focus,totalNotes:notes.length,totalTasks:tasks.length,completionRate:tasks.length?(done/tasks.length*100):0};}}
     };
 
     let currentPanel="dashboard",currentMonth=new Date(),ttEditingKey="",timerInterval=null,timerMode="focus",timerFocus=1500,timerTotal=1500,timerRemain=1500,timerBreak=300,timerName="Pomodoro";
-    let cacheTasks=[],cacheNotes=[],cacheReminders=[],cacheTT={};
+    let cacheTasks=[],cacheNotes=[],cacheReminders=[],reminders=[],cacheTT={},cacheTeacherStudents=[],cacheStudentTeachers=[];
+    let cacheTeachers=[],toastTimer=null,reminderMonitorTimer=null,reminderMonitorBootTimer=null;
+    const shownReminderKeys=new Set();
     const days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],times=["8:00","9:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00"];
-    const $=id=>document.getElementById(id),todayStr=()=>new Date().toISOString().slice(0,10),cap=s=>s? s[0].toUpperCase()+s.slice(1):"";
+    const $=id=>document.getElementById(id),todayStr=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);},cap=s=>s? s[0].toUpperCase()+s.slice(1):"";
     function prioColor(p){if(p==="high")return "var(--danger)";if(p==="medium")return "var(--accent4)";return "var(--success)";}
     function prioBadge(p){if(p==="high")return "b-high";if(p==="medium")return "b-medium";return "b-low";}
     function remTypeColor(t){if(t==="exam")return "var(--danger)";if(t==="assignment")return "var(--accent2)";if(t==="class")return "var(--accent)";return "var(--accent4)";}
     function remTypeIcon(t){if(t==="exam")return "📝";if(t==="assignment")return "📚";if(t==="class")return "🏫";return "🔔";}
-    function toast(msg,type="info"){const el=$("toast"),i=type==="success"?"✅":type==="error"?"❌":"ℹ️";el.className=`toast ${type} show`;el.textContent=`${i} ${msg}`;setTimeout(()=>el.className=`toast ${type}`,2800);}
+    function toast(msg,type="info",opts={}){const el=$("toast"),i=opts.icon||(type==="success"?"✅":type==="error"?"❌":"ℹ️"),duration=Number.isFinite(opts.duration)?opts.duration:2800,variant=opts.variant?` ${opts.variant}`:"";clearTimeout(toastTimer);el.className=`toast ${type}${variant} show`;el.textContent=`${i} ${msg}`;toastTimer=setTimeout(()=>el.className=`toast ${type}${variant}`,duration);}
     function showSkeleton(id,count=3){$(id).innerHTML=Array(count).fill('<div class="skeleton-item"><div class="skeleton-line wide"></div><div class="skeleton-line narrow"></div></div>').join("");}
     function errorState(retry){return `<div class="error-state"><div style="font-size:2rem">🔌</div><p>Could not connect to server.<br>Make sure the backend is running on port 8087.</p><button class="btn-ghost" onclick="${retry}()">Try Again</button></div>`;}
     function openModal(id){$(id).classList.add("show")} function closeModal(id){$(id).classList.remove("show")}
     function topDate(){ $("topDate").textContent=new Date().toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"}); }
     function greet(){const h=new Date().getHours();if(h<12)return"Good morning 🌤️";if(h<17)return"Good afternoon ☀️";return"Good evening 🌙";}
-    function logout(){clearAuth();showAuth();toast("Logged out","info");}
+    function setReminderStore(list){reminders=(list||[]).map(normalizeReminderRecord);cacheReminders=reminders.slice();return reminders;}
+    function reminderKey(reminder){return `${reminder.id||reminder.title||"reminder"}|${reminder.dateTime||""}`;}
+    function isReminderDue(reminder,now=new Date()){const dateTime=reminder.dateTime||(reminder.remindDate&&reminder.remindTime?`${reminder.remindDate}T${reminder.remindTime}:00`:"");if(!dateTime)return false;const dueAt=new Date(dateTime);if(Number.isNaN(dueAt.getTime()))return false;return now.getFullYear()===dueAt.getFullYear()&&now.getMonth()===dueAt.getMonth()&&now.getDate()===dueAt.getDate()&&now.getHours()===dueAt.getHours()&&now.getMinutes()===dueAt.getMinutes();}
+    function showReminderToast(title){toast(`Reminder: ${title}`,"info",{icon:"⏰",duration:4000,variant:"reminder"});}
+    function checkReminderNotifications(now=new Date()){reminders.forEach(reminder=>{const key=reminderKey(reminder);if(!shownReminderKeys.has(key)&&isReminderDue(reminder,now)){shownReminderKeys.add(key);showReminderToast(reminder.title||"Untitled reminder");}});}
+    async function syncReminderNotifications(){try{const list=await API.reminders.getAll();setReminderStore(list);checkReminderNotifications();}catch(e){console.error("Failed to sync reminder notifications",e);}}
+    function startReminderMonitor(){if(reminderMonitorTimer||reminderMonitorBootTimer)return;syncReminderNotifications();const startLoop=()=>{syncReminderNotifications();reminderMonitorTimer=window.setInterval(syncReminderNotifications,60000);reminderMonitorBootTimer=null;};const now=new Date();const delay=Math.max(1000,((60-now.getSeconds())*1000)-now.getMilliseconds());reminderMonitorBootTimer=window.setTimeout(startLoop,delay);}
+    function clearReminderNotificationState(){setReminderStore([]);shownReminderKeys.clear();}
+    function logout(){clearAuth();clearReminderNotificationState();showAuth();toast("Logged out","info");}
+    function renderStudentDropdownOptions(){
+      const studentSelect=$("taskAssignedStudent");
+      if(!studentSelect) return;
+      const options=cacheTeacherStudents.length?cacheTeacherStudents.map(s=>`<option value="${s.id}">${s.fullName} (#${s.id})</option>`).join(""):"";
+      studentSelect.innerHTML=`<option value="">${cacheTeacherStudents.length?"Select Student":"No linked students found"}</option>${options}`;
+    }
+
+    async function loadTeachersDropdown(){
+      const teacherSelect=$("ttTeacherId");
+      if(!teacherSelect) return [];
+      try{
+        const rows=await apiFetch("GET","/users?role=TEACHER");
+        cacheTeachers=(rows||[]).map(u=>({id:u.id,fullName:u.fullName||u.name||u.email||`Teacher #${u.id}`}));
+      }catch(e){
+        cacheTeachers=[];
+      }
+      teacherSelect.innerHTML=`<option value="">${cacheTeachers.length?"Select Teacher":"No teachers found"}</option>`+cacheTeachers.map(t=>`<option value="${t.id}">${t.fullName}</option>`).join("");
+      return cacheTeachers;
+    }
+    async function loadStudentsDropdown(){
+      const role=getUserRole();
+      const studentSelect=$("taskAssignedStudent");
+      if(!studentSelect||role!=="TEACHER") return [];
+      const teacherId=getUserId();
+      const token=getToken();
+      console.log("Loading teacher students", { teacherId, hasToken: !!token });
+      if(!teacherId){
+        cacheTeacherStudents=[];
+        renderStudentDropdownOptions();
+        return [];
+      }
+      try{
+        const students=await API.teacher.getStudents();
+        console.log("Teacher students response", students);
+        cacheTeacherStudents=Array.isArray(students)?students:[];
+      }catch(e){
+        console.error("Failed to load teacher students", e);
+        cacheTeacherStudents=[];
+      }
+      renderStudentDropdownOptions();
+      return cacheTeacherStudents;
+    }
+    function syncTaskModalForRole(){
+      const role=getUserRole();
+      const studentSelect=$("taskAssignedStudent");
+      $("taskModalTitle").textContent=role==="TEACHER"?"+ Assign Task":"+ Add Task";
+      $("saveTaskBtn").textContent=role==="TEACHER"?"Assign Task":"Add Task";
+      studentSelect.classList.toggle("hidden",role!=="TEACHER");
+      if(role==="TEACHER"){
+        renderStudentDropdownOptions();
+      }else{
+        studentSelect.innerHTML='<option value="">Select Student</option>';
+      }
+    }
 
     function navigate(id){
       if(!roleCanAccessPanel(id)){
@@ -456,7 +604,7 @@
       try{const slots=await API.timetable.get();cacheTT={};(slots||[]).forEach(s=>cacheTT[`${s.dayOfWeek}|${s.timeSlot}`]=s);buildTT();}
       catch(e){toast("Failed to load timetable","error");$("panel-timetable").innerHTML+=errorState("loadTimetable");}
     }
-    function buildTT(){$("ttBody").innerHTML=times.map(t=>`<tr><td class="mono muted">${t}</td>${days.map(d=>{const k=`${d}|${t}`,x=cacheTT[k];if(!x)return`<td data-tt="${k}"></td>`;const clr=(x.color||"rgba(79,142,247,.25)|#4f8ef7").split("|");return`<td data-tt="${k}"><div class="tt-item" style="background:${clr[0]};border:1px solid ${clr[1]}"><div><strong>${x.subjectName||x.subject||"-"}</strong></div><div class="tiny muted">${x.teacher||""} · ${x.room||""}</div></div></td>`}).join("")}</tr>`).join("");}
+    function buildTT(){$("ttBody").innerHTML=times.map(t=>`<tr><td class="mono muted">${t}</td>${days.map(d=>{const k=`${d}|${t}`,x=cacheTT[k];if(!x)return`<td data-tt="${k}"></td>`;const clr=(x.color||TIMETABLE_DEFAULT_COLOR).split("|");const bg=clr[0]||TIMETABLE_DEFAULT_COLOR.split("|")[0];const bd=clr[1]||TIMETABLE_DEFAULT_COLOR.split("|")[1];return`<td data-tt="${k}"><div class="tt-item" style="background:${bg};border:1px solid ${bd}"><div><strong>${x.subjectName||x.subject||"-"}</strong></div><div class="tiny muted">${x.teacher||""} · ${x.room||""}</div></div></td>`}).join("")}</tr>`).join("");}
 
     async function loadTasks(forcePriority){
       const selectedPriority=typeof forcePriority==="string"?forcePriority:"";
@@ -468,7 +616,7 @@
       try{cacheTasks=await API.tasks.getAll(selectedPriority?{priority:selectedPriority}:{})||[];cacheTasks.sort((a,b)=>{const r={high:0,medium:1,low:2};if(a.status==="done"&&b.status!=="done")return 1;if(a.status!=="done"&&b.status==="done")return -1;return (r[a.priority]??9)-(r[b.priority]??9);});$("taskList").innerHTML=cacheTasks.length?cacheTasks.map(t=>`<div class="card"><div class="task-row"><div class="check ${t.status==="done"?"done":""}" data-toggle="${t.id}" style="border-color:${prioColor(t.priority)}">${t.status==="done"?"✓":""}</div><div style="flex:1;${t.status==="done"?"text-decoration:line-through;color:var(--muted)":""}"><strong>${t.title}</strong></div><button class="btn-danger tiny" data-del="${t.id}" style="width:auto">✕</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><span class="badge b-sub">${t.subjectName||"General"}</span><span class="badge ${prioBadge(t.priority)}">${cap(t.priority)}</span>${t.dueDate?`<span class="badge b-date">📅 ${t.dueDate}</span>`:""}${t.estHours?`<span class="badge b-sub">⏱ ${t.estHours}h</span>`:""}</div>${t.description?`<div class="tiny muted" style="margin-top:7px">${t.description}</div>`:""}</div>`).join(""):`<div class="card" style="text-align:center"><div style="font-size:2.5rem">✅</div><div class="muted">All caught up!</div></div>`;}
       catch(e){toast("Failed to load tasks","error");$("taskList").innerHTML=errorState("loadTasks");}
     }
-    async function addTask(){const title=$("taskTitle").value.trim();if(!title)return toast("Enter a task title","error");try{await API.tasks.create({title,description:$("taskNotes").value,priority:$("taskPriority").value,status:"pending",dueDate:$("taskDue").value||null,estHours:parseFloat($("taskTime").value)||null});closeModal("taskModal");toast("Task added","success");loadTasks();renderDashboard();}catch(e){toast("Failed to add task: "+e.message,"error");}}
+    async function addTask(){const title=$("taskTitle").value.trim();if(!title)return toast("Enter a task title","error");try{const res=await API.tasks.create({title,description:$("taskNotes").value,priority:$("taskPriority").value,status:"pending",dueDate:$("taskDue").value||null,estHours:parseFloat($("taskTime").value)||null,studentId:$("taskAssignedStudent")?.value||null});console.log("Task create result:",res);closeModal("taskModal");toast(getUserRole()==="TEACHER"?"Task assigned":"Task added","success");loadTasks();renderDashboard();}catch(e){toast("Failed to add task: "+e.message,"error");}}
     async function toggleTask(id){try{await API.tasks.toggle(id);loadTasks();renderDashboard();}catch(e){toast("Error updating task","error");}}
     async function deleteTask(id){try{await API.tasks.delete(id);toast("Task removed","success");loadTasks();renderDashboard();}catch(e){toast("Error deleting task","error");}}
 
@@ -479,10 +627,10 @@
       $("noteSearch").value=selectedSearch;
       $("noteSearch").oninput=()=>loadNotes($("noteSearch").value);
       showSkeleton("noteGrid",3);
-      try{cacheNotes=await API.notes.getAll(selectedSearch)||[];const color=c=>({"Lecture Notes":["rgba(79,142,247,.18)","#4f8ef7"],"Summary":["rgba(52,211,153,.18)","#34d399"],"Formula Sheet":["rgba(251,146,60,.18)","#fb923c"],"Todo":["rgba(167,139,250,.18)","#a78bfa"],"Research":["rgba(244,114,182,.18)","#f472b6"],"Other":["rgba(107,122,158,.18)","#6b7a9e"]}[c]||["rgba(107,122,158,.18)","#6b7a9e"]);$("noteGrid").innerHTML=cacheNotes.length?cacheNotes.map(n=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><strong style="padding-right:10px">${n.title}</strong><span class="badge" style="background:${color(n.category)[0]};color:${color(n.category)[1]}">${n.category||"Other"}</span></div><div class="clamp tiny muted" style="margin-top:8px">${n.content||""}</div><div class="tiny mono muted" style="margin-top:8px">${n.subjectName||"General"} · ${new Date(n.createdAt||Date.now()).toLocaleDateString("en-IN")}</div><button class="btn-danger tiny" data-note-del="${n.id}" style="margin-top:8px">Delete</button></div>`).join(""):`<div class="card" style="text-align:center"><div style="font-size:2.5rem">📝</div><div class="muted">No notes yet. Click '+ New Note' to start.</div></div>`;}
+      try{cacheNotes=await API.notes.getAll(selectedSearch)||[];$("noteGrid").innerHTML=cacheNotes.length?cacheNotes.map(n=>`<div class="card"><strong>${n.title}</strong><div class="clamp tiny muted" style="margin-top:8px">${n.content||""}</div><div class="tiny mono muted" style="margin-top:8px">${new Date(n.createdAt||Date.now()).toLocaleDateString("en-IN")}</div><button class="btn-danger tiny" data-note-del="${n.id}" style="margin-top:8px">Delete</button></div>`).join(""):`<div class="card" style="text-align:center"><div style="font-size:2.5rem">📝</div><div class="muted">No notes yet. Click '+ New Note' to start.</div></div>`;}
       catch(e){toast("Failed to load notes","error");$("noteGrid").innerHTML=errorState("loadNotes");}
     }
-    async function addNote(){const title=$("noteTitle").value.trim(),content=$("noteContent").value.trim();if(!title||!content)return toast("Fill in title and content","error");try{await API.notes.create({title,content,category:$("noteCategory").value});closeModal("noteModal");toast("Note saved","success");loadNotes();}catch(e){toast("Failed to save note","error");}}
+    async function addNote(){const title=$("noteTitle").value.trim(),content=$("noteContent").value.trim();if(!title||!content)return toast("Fill in title and content","error");try{await API.notes.create({title,content});closeModal("noteModal");toast("Note saved","success");loadNotes();}catch(e){toast("Failed to save note","error");}}
     async function deleteNote(id){try{await API.notes.delete(id);toast("Note deleted","success");loadNotes();}catch(e){toast("Error deleting note","error");}}
 
     function renderTimerPanel(){$("panel-timer").innerHTML=`<div class="timer-wrap"><h2>Focus Timer</h2><div class="preset-row"><button class="btn-ghost" id="p1">🍅 Pomodoro (25m)</button><button class="btn-ghost" id="p2">🧠 Deep Work (50m)</button><button class="btn-ghost" id="p3">⚡ Quick (15m)</button></div><div class="ring-box"><svg width="220" height="220" viewBox="0 0 220 220"><circle cx="110" cy="110" r="88" fill="none" stroke="var(--border)" stroke-width="8"></circle><circle id="ring" cx="110" cy="110" r="88" fill="none" stroke="var(--accent)" stroke-width="8" stroke-dasharray="553" stroke-dashoffset="0" transform="rotate(-90 110 110)" style="transition:stroke-dashoffset 1s linear"></circle></svg><div class="ring-center"><div><div id="ringTime" class="ring-time mono">25:00</div><div id="ringMode" class="tiny muted">FOCUS 🎯</div></div></div></div><div class="timer-controls"><button class="btn-ghost" id="tReset">↺ Reset</button><button class="btn-primary" id="tStart">▶ Start</button><button class="btn-ghost" id="tSkip">⏭ Skip</button></div><div class="grid grid-2" style="margin-top:12px"><div class="card"><div class="tiny muted">Today's Sessions</div><div id="sessionsToday" style="font-size:1.2rem;font-weight:700">0</div></div><div class="card"><div class="tiny muted">Total Focus</div><div id="totalFocus" style="font-size:1.2rem;font-weight:700">0m</div></div></div><div class="card" style="margin-top:12px"><strong>Session Log</strong><div id="sessionLog" style="margin-top:8px"></div></div></div>`;$("p1").onclick=()=>setTimer(25,5,"Pomodoro");$("p2").onclick=()=>setTimer(50,10,"Deep Work");$("p3").onclick=()=>setTimer(15,5,"Quick Session");$("tStart").onclick=startPause;$("tReset").onclick=resetTimer;$("tSkip").onclick=skipPhase;updateRing();loadTimerStats();}
@@ -490,7 +638,7 @@
     function startPause(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;$("tStart").textContent="▶ Start";return;}timerInterval=setInterval(()=>{timerRemain--;if(timerRemain<0){phaseDone();return;}updateRing();},1000);$("tStart").textContent="⏸ Pause";}
     function resetTimer(){clearInterval(timerInterval);timerInterval=null;timerMode="focus";timerTotal=timerFocus;timerRemain=timerFocus;updateRing();$("tStart").textContent="▶ Start";}
     function skipPhase(){phaseDone();}
-    async function phaseDone(){clearInterval(timerInterval);timerInterval=null;if(timerMode==="focus"){try{await API.focus.save({sessionName:timerName,durationMin:Math.round(timerTotal/60),sessionDate:todayStr()});}catch{}toast(`🎉 ${timerName} done! Take a ${Math.round(timerBreak/60)}-min break.`,"info");timerMode="break";timerTotal=timerBreak;timerRemain=timerBreak;}else{toast("Break over! Ready to focus?","info");timerMode="focus";timerTotal=timerFocus;timerRemain=timerFocus;}$("tStart").textContent="▶ Start";updateRing();loadTimerStats();}
+    async function phaseDone(){clearInterval(timerInterval);timerInterval=null;if(timerMode==="focus"){try{await API.focus.save({sessionName:timerName,durationMin:Math.round(timerTotal/60),sessionDate:todayStr()});}catch{}toast(`🎉 ${timerName} done! Take a ${Math.round(timerBreak/60)}-min break.`,"info");timerMode="break";timerTotal=timerBreak;timerRemain=timerBreak;loadTimerStats();renderDashboard();}else{toast("Break over! Ready to focus?","info");timerMode="focus";timerTotal=timerFocus;timerRemain=timerFocus;}$("tStart").textContent="▶ Start";updateRing();loadTimerStats();}
     function updateRing(){const ring=$("ring");if(!ring)return;const off=553*(1-timerRemain/Math.max(timerTotal,1));ring.style.strokeDashoffset=off;ring.style.stroke=timerMode==="focus"?"var(--accent)":"var(--success)";const m=String(Math.floor(timerRemain/60)).padStart(2,"0"),s=String(timerRemain%60).padStart(2,"0");$("ringTime").textContent=`${m}:${s}`;$("ringMode").textContent=timerMode==="focus"?"FOCUS 🎯":"BREAK ☕";}
     async function loadTimerStats(){try{const all=await API.focus.getAll()||[];const today=todayStr(),ts=all.filter(s=>s.sessionDate===today);if($("sessionsToday")){$("sessionsToday").textContent=ts.length;$("totalFocus").textContent=ts.reduce((a,b)=>a+(b.durationMin||0),0)+"m";$("sessionLog").innerHTML=all.slice(0,5).reverse().map(s=>`<div class="item"><span style="color:var(--accent3)">●</span> ${s.sessionName} (${s.durationMin}m) <span class="mono tiny muted">${s.sessionDate}</span></div>`).join("")||'<div class="item muted">No sessions yet.</div>';}}catch{}}
 
@@ -505,24 +653,151 @@
 
     async function loadReminders(){
       $("panel-reminders").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:end"><div><h2 style="margin:0">Reminders</h2><div class="muted tiny">Never miss key deadlines</div></div><button class="btn-primary" id="openRem">+ Set Reminder</button></div><div id="remList" style="margin-top:12px"></div>`;$("openRem").onclick=()=>openModal("reminderModal");
-      try{cacheReminders=await API.reminders.getAll()||[];$("remList").innerHTML=cacheReminders.length?cacheReminders.map(r=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><div><div><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${r.type==="exam"?"var(--danger)":r.type==="assignment"?"var(--accent2)":r.type==="class"?"var(--accent)":"var(--accent4)"}"></span> <strong>${r.type==="exam"?"📝":r.type==="assignment"?"📚":r.type==="class"?"🏫":"🔔"} ${r.title}</strong></div><div class="tiny muted">${r.remindDate||"-"} ${r.remindTime||""}</div></div><div><span class="badge b-date">${cap(r.type||"general")}</span> <button class="btn-danger tiny" data-rem-del="${r.id}" style="width:auto">✕</button></div></div></div>`).join(""):`<div class="card" style="text-align:center"><div style="font-size:2.5rem">🔔</div><div class="muted">No reminders yet.</div></div>`;}
+      try{const reminderList=await API.reminders.getAll()||[];$("remList").innerHTML=reminderList.length?reminderList.map(r=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><div><div><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${r.type==="exam"?"var(--danger)":r.type==="assignment"?"var(--accent2)":r.type==="class"?"var(--accent)":"var(--accent4)"}"></span> <strong>${r.type==="exam"?"📝":r.type==="assignment"?"📚":r.type==="class"?"🏫":"🔔"} ${r.title}</strong></div><div class="tiny muted">${r.remindDate||"-"} ${r.remindTime||""}</div></div><div><span class="badge b-date">${cap(r.type||"general")}</span> <button class="btn-danger tiny" data-rem-del="${r.id}" style="width:auto">✕</button></div></div></div>`).join(""):`<div class="card" style="text-align:center"><div style="font-size:2.5rem">🔔</div><div class="muted">No reminders yet.</div></div>`;}
       catch(e){toast("Failed to load reminders","error");$("remList").innerHTML=errorState("loadReminders");}
     }
-    async function addReminder(){const title=$("remTitle").value.trim(),remindDate=$("remDate").value||"",remindTime=$("remTime").value||"";if(!title)return toast("Enter a reminder title","error");if(!remindDate||!remindTime)return toast("Select reminder date and time","error");try{await API.reminders.create({title,remindDate,remindTime,type:$("remType").value});closeModal("reminderModal");toast("Reminder set!","success");loadReminders();renderDashboard();}catch(e){toast("Failed to set reminder: "+e.message,"error");}}
-    async function deleteReminder(id){try{await API.reminders.delete(id);toast("Reminder removed","success");loadReminders();}catch(e){toast("Error deleting reminder","error");}}
+    async function addReminder(){const title=$("remTitle").value.trim(),remindDate=$("remDate").value||"",remindTime=$("remTime").value||"";if(!title)return toast("Enter a reminder title","error");if(!remindDate||!remindTime)return toast("Select reminder date and time","error");try{await API.reminders.create({title,remindDate,remindTime,type:$("remType").value});await syncReminderNotifications();closeModal("reminderModal");toast("Reminder set!","success");loadReminders();renderDashboard();}catch(e){toast("Failed to set reminder: "+e.message,"error");}}
+    async function deleteReminder(id){try{await API.reminders.delete(id);await syncReminderNotifications();toast("Reminder removed","success");loadReminders();}catch(e){toast("Error deleting reminder","error");}}
 
     function renderGuide(){$("panel-guide").innerHTML=`<h2 style="margin:0">How to Use</h2><div class="muted tiny">Everything you need to use EduPilot effectively</div><div class="grid grid-2" style="margin-top:12px">${[
-      ["🔐 Login / Register","Open the auth-enabled frontend page through Live Server (http://127.0.0.1:5500 or http://localhost:5500) to avoid CORS issues from file:// origin."],
-      ["🏠 Dashboard","Your home screen shows key stats, pending tasks, upcoming reminders, and a weekly progress chart — all updated in real time."],
-      ["📅 Timetable","Click any cell in the grid, enter class details, and save. Data is persisted via API."],
-      ["✅ Tasks","Use + Add Task, toggle done, filter by priority, and manage deadlines."],
-      ["📝 Notes","Create notes, search instantly, and keep revision material organized."],
-      ["⏱️ Focus Timer","Run Pomodoro/Deep Work sessions; completed sessions are saved to backend."],
-      ["📊 Analytics","Track completion rate, focus minutes, subject load, and due-date calendar."],
-      ["🔔 Reminders","Create reminders by date/time/type and monitor upcoming deadlines."]
-    ].map((x,i)=>`<div class="card how-step"><div class="step-num">${i+1}</div><div><strong>${x[0]}</strong><div class="tiny muted" style="margin-top:4px">${x[1]}</div></div></div>`).join("")}</div><div class="card pro" style="margin-top:12px"><strong>🛠️ Setup Instructions</strong><div class="tiny" style="margin-top:8px">1. Install PostgreSQL and create database: CREATE DATABASE edupilot;<br>2. Run database/schema.sql to create tables<br>3. Update application.properties with your DB password<br>4. Run backend: cd backend && mvn spring-boot:run<br>5. Run frontend with Live Server and open http://127.0.0.1:5500/index.html (do not use file://)<br>6. Use your registered account to get token-backed mode</div></div>`;}
+      ["🔐 Login / Register","Create an account as a Student or Teacher to get started."],
+      ["🏠 Dashboard","After login, your dashboard shows your key info and quick actions."],
+      ["📅 Timetable","Add your classes and keep your week planned in one place."],
+      ["✅ Tasks","Add tasks, mark them done, and stay on top of deadlines."],
+      ["🔔 Reminders","Set reminders so you don’t miss important dates."]
+    ].map((x,i)=>`<div class="card how-step"><div class="step-num">${i+1}</div><div><strong>${x[0]}</strong><div class="tiny muted" style="margin-top:4px">${x[1]}</div></div></div>`).join("")}</div>
+    <div class="card pro" style="margin-top:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <strong>Getting Started</strong>
+        <span class="badge b-sub">5 steps</span>
+      </div>
+      <div class="grid" style="margin-top:10px;gap:10px">
+        ${[
+          "Create your account (Student or Teacher)",
+          "Login to your dashboard",
+          "Teachers can add students and assign tasks",
+          "Students can view tasks and stay organized",
+          "Use timetable and reminders to plan your day"
+        ].map((s,i)=>`<div class="item"><span class="badge b-date" style="margin-right:8px">${i+1}</span><span class="tiny">${s}</span></div>`).join("")}
+      </div>
+    </div>`;}
 
-    document.addEventListener("click",e=>{
+    async function renderDashboard(){
+      const role=getUserRole();
+      const dashboardTitle=role==="TEACHER"?"Teacher Dashboard":"Student Dashboard";
+      const dashboardSubtitle=role==="TEACHER"?"Manage classes, assignments, and student progress.":"Plan your day and stay ahead of your goals.";
+      const statCards=role==="TEACHER"
+        ? `<div class="grid grid-4" style="margin-top:14px">
+            <div class="card stat"><h3>Tasks Due Today</h3><div class="num" id="stat-due">-</div></div>
+            <div class="card stat"><h3>Completed</h3><div class="num" id="stat-done">-</div></div>
+            <div class="card stat"><h3>Pending Tasks</h3><div class="num" id="stat-pending">-</div></div>
+            <div class="card stat"><h3>Notes</h3><div class="num" id="stat-notes">-</div></div>
+          </div>`
+        : `<div class="grid grid-4" style="margin-top:14px">
+            <div class="card stat"><h3>Tasks Due Today</h3><div class="num" id="stat-due">-</div></div>
+            <div class="card stat"><h3>Completed</h3><div class="num" id="stat-done">-</div></div>
+            <div class="card stat"><h3>Today Focus</h3><div class="num" id="stat-focus">-</div></div>
+            <div class="card stat"><h3>Notes</h3><div class="num" id="stat-notes">-</div></div>
+          </div>`;
+      const relationshipSection=role==="TEACHER"
+        ? `<div class="grid grid-2" style="margin-top:14px"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>My Students</strong><button class="btn-primary tiny" id="dashAssignTask">Assign Task</button></div><div id="teacherStudents" style="margin-top:8px"></div></div><div class="card"><strong>Link Student</strong><div class="tiny muted" style="margin-top:4px">Enter a student user id to connect them to your dashboard.</div><div class="grid grid-2" style="margin-top:10px"><input id="assignStudentId" type="number" min="1" placeholder="Student ID" /><button class="btn-primary" id="assignStudentBtn">Assign Student</button></div></div></div>`
+        : `<div class="grid grid-2" style="margin-top:14px"><div class="card"><strong>Tasks from Teacher</strong><div id="teacherAssignedTasks" style="margin-top:8px"></div></div><div class="card"><strong>My Teachers</strong><div id="studentTeachers" style="margin-top:8px"></div></div></div>`;
+      $("panel-dashboard").innerHTML=`<div class="card banner"><div><h2 style="margin:0">${dashboardTitle} • ${greet()}</h2><p class="muted">${dashboardSubtitle}</p></div><div class="rocket">${role==="TEACHER"?"Teacher":"Student"}</div></div>
+      ${statCards}
+      <div class="grid grid-2" style="margin-top:14px"><div class="card"><div style="display:flex;justify-content:space-between"><strong>Pending Tasks</strong><button class="btn-primary tiny" id="dashAddTask">${role==="TEACHER"?"+ Assign Task":"+ Add Task"}</button></div><div id="dashTasks" style="margin-top:8px"></div></div><div class="card"><div style="display:flex;justify-content:space-between"><strong>Upcoming Reminders</strong><button class="btn-primary tiny" id="dashAddRem">+ Add Reminder</button></div><div id="dashRems" style="margin-top:8px"></div></div></div>
+      ${relationshipSection}
+      <div class="card" style="margin-top:14px"><strong>Weekly Completed Tasks</strong><div id="weekChart" class="chart-bars" style="margin-top:8px"></div></div>`;
+      $("dashAddTask").onclick=async()=>{syncTaskModalForRole();await loadStudentsDropdown();openModal("taskModal");};
+      $("dashAddRem").onclick=()=>openModal("reminderModal");
+      if(role==="TEACHER"&&$("dashAssignTask")) $("dashAssignTask").onclick=async()=>{syncTaskModalForRole();await loadStudentsDropdown();openModal("taskModal");};
+      if(role==="TEACHER"&&$("assignStudentBtn")) $("assignStudentBtn").onclick=assignStudentToTeacher;
+      try{
+        const requests=[API.analytics.get(),API.tasks.getAll(),API.reminders.getUpcoming()];
+        if(role==="TEACHER") requests.push(API.teacher.getStudents());
+        if(role==="STUDENT") requests.push(API.student.getTeachers());
+        const [a,t,r,relationships]=await Promise.all(requests);
+        cacheTasks=t||[];
+        cacheReminders=r||[];
+        if(role==="TEACHER"){
+          cacheTeacherStudents=relationships||[];
+          syncTaskModalForRole();
+          await loadStudentsDropdown();
+        }
+        if(role==="STUDENT") cacheStudentTeachers=relationships||[];
+        $("stat-due").textContent=a?.dueTodayTasks??0;
+        $("stat-done").textContent=a?.doneTasks??0;
+        if($("stat-focus")) $("stat-focus").textContent=(a?.todayFocusMin??0)+"m";
+        $("stat-notes").textContent=a?.totalNotes??0;
+        if($("stat-pending")) $("stat-pending").textContent=cacheTasks.filter(x=>x.status!=="done").length;
+        const pending=cacheTasks.filter(x=>x.status!=="done").slice(0,4);
+        $("dashTasks").innerHTML=pending.length?pending.map(x=>`<div class="item"><div class="task-row"><div class="check ${x.status==="done"?"done":""}" data-toggle="${x.id}" style="border-color:${prioColor(x.priority)}">${x.status==="done"?"✓":""}</div><div style="flex:1">${x.title}</div><span class="badge ${prioBadge(x.priority)}">${cap(x.priority)}</span></div></div>`).join(""):`<div class="item muted">All caught up!</div>`;
+        const upcoming=[...cacheReminders].slice(0,4);
+        $("dashRems").innerHTML=upcoming.length?upcoming.map(x=>`<div class="item"><div><strong>${x.title}</strong></div><div class="tiny muted">${x.remindDate||"-"} ${x.remindTime||""}</div></div>`).join(""):`<div class="item muted">No reminders yet.</div>`;
+        if(role==="TEACHER"&&$("teacherStudents")) $("teacherStudents").innerHTML=cacheTeacherStudents.length?cacheTeacherStudents.map(s=>`<div class="item"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div><strong>${s.fullName}</strong><div class="tiny muted">${s.email}</div></div><span class="badge b-sub">ID ${s.id}</span></div></div>`).join(""):`<div class="item muted">No students linked yet.</div>`;
+        if(role==="STUDENT"&&$("studentTeachers")) $("studentTeachers").innerHTML=cacheStudentTeachers.length?cacheStudentTeachers.map(t=>`<div class="item"><strong>${t.fullName}</strong><div class="tiny muted">${t.email}</div></div>`).join(""):`<div class="item muted">No teachers linked yet.</div>`;
+        if(role==="STUDENT"&&$("teacherAssignedTasks")){
+          const teacherTasks=cacheTasks.filter(x=>x.createdById&&x.createdById!==x.assignedToId).slice(0,4);
+          $("teacherAssignedTasks").innerHTML=teacherTasks.length?teacherTasks.map(x=>`<div class="item"><strong>${x.title}</strong><div class="tiny muted" style="margin-top:4px">${x.createdByName||"Teacher"} assigned this${x.dueDate?` • due ${x.dueDate}`:""}</div></div>`).join(""):`<div class="item muted">No teacher-assigned tasks yet.</div>`;
+        }
+        renderWeekChart(cacheTasks);
+      }catch(e){
+        toast("Failed to load dashboard: "+e.message,"error");
+        $("dashTasks").innerHTML=errorState("renderDashboard");
+        $("dashRems").innerHTML="";
+      }
+    }
+
+    async function loadTasks(forcePriority){
+      const selectedPriority=typeof forcePriority==="string"?forcePriority:"";
+      const role=getUserRole();
+      $("panel-tasks").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:end;gap:10px"><div><h2 style="margin:0">Tasks</h2><div class="muted tiny">${role==="TEACHER"?"Assign and review student work":"Organize your academic priorities"}</div></div><div style="display:flex;gap:8px"><select id="filterPriority" style="width:auto"><option value="">All Priorities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select><button class="btn-primary" id="openTask">${role==="TEACHER"?"+ Assign Task":"+ Add Task"}</button></div></div><div id="taskList" style="margin-top:12px"></div>`;
+      $("openTask").onclick=async()=>{syncTaskModalForRole();await loadStudentsDropdown();openModal("taskModal");};
+      $("filterPriority").value=selectedPriority;
+      $("filterPriority").oninput=()=>loadTasks($("filterPriority").value);
+      showSkeleton("taskList",4);
+      try{
+        cacheTasks=await API.tasks.getAll(selectedPriority?{priority:selectedPriority}:{})||[];
+        if(role==="TEACHER"&&!cacheTeacherStudents.length){await loadStudentsDropdown();}
+        syncTaskModalForRole();
+        cacheTasks.sort((a,b)=>{const r={high:0,medium:1,low:2};if(a.status==="done"&&b.status!=="done")return 1;if(a.status!=="done"&&b.status==="done")return -1;return (r[a.priority]??9)-(r[b.priority]??9);});
+        $("taskList").innerHTML=cacheTasks.length?cacheTasks.map(t=>`<div class="card"><div class="task-row"><div class="check ${t.status==="done"?"done":""}" data-toggle="${t.id}" style="border-color:${prioColor(t.priority)}">${t.status==="done"?"✓":""}</div><div style="flex:1;${t.status==="done"?"text-decoration:line-through;color:var(--muted)":""}"><strong>${t.title}</strong><div class="tiny muted">${t.createdByName&&t.createdById!==t.assignedToId?`Assigned by ${t.createdByName}`:(t.assignedToName&&role==="TEACHER")?`Assigned to ${t.assignedToName}`:""}</div></div><button class="btn-danger tiny" data-del="${t.id}" style="width:auto">✕</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><span class="badge b-sub">${t.subjectName||"General"}</span><span class="badge ${prioBadge(t.priority)}">${cap(t.priority)}</span>${t.dueDate?`<span class="badge b-date">${t.dueDate}</span>`:""}</div>${t.description?`<div class="tiny muted" style="margin-top:7px">${t.description}</div>`:""}</div>`).join(""):`<div class="card" style="text-align:center"><div class="muted">All caught up!</div></div>`;
+      }catch(e){
+        toast("Failed to load tasks","error");
+        $("taskList").innerHTML=errorState("loadTasks");
+      }
+    }
+
+    async function addTask(){
+      const title=$("taskTitle").value.trim();
+      if(!title) return toast("Enter a task title","error");
+      const role=getUserRole();
+      const studentId=$("taskAssignedStudent").value;
+      if(role==="TEACHER"&&!studentId) return toast("Select a student first","error");
+      try{
+        await API.tasks.create({title,description:$("taskNotes").value,priority:$("taskPriority").value,status:"pending",dueDate:$("taskDue").value||null,estHours:parseFloat($("taskTime").value)||null,studentId});
+        closeModal("taskModal");
+        toast(role==="TEACHER"?"Task assigned":"Task added","success");
+        loadTasks();
+        renderDashboard();
+      }catch(e){
+        toast("Failed to save task: "+e.message,"error");
+      }
+    }
+
+    async function assignStudentToTeacher(){
+      const studentId=Number($("assignStudentId")?.value||0);
+      if(!studentId) return toast("Enter a student id","error");
+      try{
+        await API.teacher.assignStudent(studentId);
+        if($("assignStudentId")) $("assignStudentId").value="";
+        toast("Student assigned successfully","success");
+        renderDashboard();
+      }catch(e){
+        toast("Failed to assign student: "+e.message,"error");
+      }
+    }
+
+    document.addEventListener("click",async e=>{
       const t=e.target;
       const nav=t.closest("[data-nav]");
       const closeBtn=t.closest("[data-close]");
@@ -538,12 +813,12 @@
       if(delBtn) deleteTask(Number(delBtn.dataset.del));
       if(noteDelBtn) deleteNote(Number(noteDelBtn.dataset.noteDel));
       if(remDelBtn) deleteReminder(Number(remDelBtn.dataset.remDel));
-      if(ttCell){ttEditingKey=ttCell.dataset.tt;const d=cacheTT[ttEditingKey]||{};$("ttTitle").textContent=`📅 ${ttEditingKey.replace("|"," @ ")}`;$("ttSubject").value=d.subjectName||d.subject||"";$("ttTeacher").value=d.teacher||"";$("ttRoom").value=d.room||"";$("ttColor").value=d.color||"rgba(79,142,247,.25)|#4f8ef7";openModal("ttModal");}
+      if(ttCell){ttEditingKey=ttCell.dataset.tt;const d=cacheTT[ttEditingKey]||{};$("ttTitle").textContent=`📅 ${ttEditingKey.replace("|"," @ ")}`;$("ttSubject").value=d.subjectName||d.subject||"";await loadTeachersDropdown();if($("ttTeacherId")) $("ttTeacherId").value=String(d.teacherId||"");$("ttRoom").value=d.room||"";$("ttColor").value=d.color||TIMETABLE_DEFAULT_COLOR;openModal("ttModal");}
       if(logoutBtn){e.preventDefault();logout();}
     });
     document.querySelectorAll(".modal-overlay").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show");}));
     $("saveTaskBtn").onclick=addTask;$("saveNoteBtn").onclick=addNote;$("saveReminderBtn").onclick=addReminder;
-    $("saveTtBtn").onclick=async()=>{const subject=$("ttSubject").value.trim();if(!subject)return toast("Enter a subject name","error");const [day,slot]=ttEditingKey.split("|");try{await API.timetable.save({dayOfWeek:day,timeSlot:slot,subjectName:subject,teacher:$("ttTeacher").value,room:$("ttRoom").value,color:$("ttColor").value});closeModal("ttModal");toast("Class saved!","success");loadTimetable();}catch(e){toast("Failed to save: "+e.message,"error");}};
+    $("saveTtBtn").onclick=async()=>{const subject=$("ttSubject").value.trim();if(!subject)return toast("Enter a subject name","error");const [day,slot]=ttEditingKey.split("|");try{const teacherId=$("ttTeacherId")?.value||"";await API.timetable.save({dayOfWeek:day,timeSlot:slot,subjectName:subject,teacherId,room:$("ttRoom").value,color:$("ttColor").value});closeModal("ttModal");toast("Class saved!","success");loadTimetable();}catch(e){toast("Failed to save: "+e.message,"error");}};
     $("clearTtBtn").onclick=async()=>{if(!ttEditingKey)return;const [day,slot]=ttEditingKey.split("|");try{await API.timetable.delete(day,slot);closeModal("ttModal");toast("Class cleared","info");loadTimetable();}catch(e){toast(e.message,"error");}};
     $("menuBtn").onclick=()=>document.body.classList.toggle("sidebar-open");$("mobileBackdrop").onclick=()=>document.body.classList.remove("sidebar-open");
 

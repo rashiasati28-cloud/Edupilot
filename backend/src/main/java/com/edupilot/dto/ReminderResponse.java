@@ -2,6 +2,7 @@ package com.edupilot.dto;
 
 import java.time.LocalDateTime;
 
+@Deprecated(forRemoval = false)
 public record ReminderResponse(
     Long id,
     String title,
@@ -9,5 +10,4 @@ public record ReminderResponse(
     LocalDateTime reminderTime,
     Long userId,
     String userName,
-    LocalDateTime createdAt
-) {}
+    LocalDateTime createdAt) {}

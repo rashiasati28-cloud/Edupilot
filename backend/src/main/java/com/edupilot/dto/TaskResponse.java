@@ -2,6 +2,7 @@ package com.edupilot.dto;
 
 import java.time.LocalDateTime;
 
+@Deprecated(forRemoval = false)
 public record TaskResponse(
     Long id,
     String title,
@@ -12,5 +13,4 @@ public record TaskResponse(
     Long assignedToId,
     String assignedToName,
     Long createdById,
-    String createdByName
-) {}
+    String createdByName) {}

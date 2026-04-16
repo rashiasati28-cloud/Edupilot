@@ -1,5 +1,7 @@
 package com.edupilot.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -10,10 +12,13 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 @Entity
 @Table(name = "reminders")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Reminder {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,6 +33,13 @@ public class Reminder {
   @Column(nullable = false)
   private LocalDateTime reminderTime;
 
+  @Column(name = "remind_date", nullable = false)
+  private LocalDate remindDate;
+
+  @Column(name = "remind_time", nullable = false)
+  private LocalTime remindTime;
+
+  @JsonIgnore
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "user_id", nullable = false)
   private User user;
@@ -40,6 +52,14 @@ public class Reminder {
     if (createdAt == null) {
       createdAt = LocalDateTime.now();
     }
+    if (reminderTime != null) {
+      if (remindDate == null) {
+        remindDate = reminderTime.toLocalDate();
+      }
+      if (remindTime == null) {
+        remindTime = reminderTime.toLocalTime();
+      }
+    }
   }
 
   public Long getId() { return id; }
@@ -50,6 +70,10 @@ public class Reminder {
   public void setDescription(String description) { this.description = description; }
   public LocalDateTime getReminderTime() { return reminderTime; }
   public void setReminderTime(LocalDateTime reminderTime) { this.reminderTime = reminderTime; }
+  public LocalDate getRemindDate() { return remindDate; }
+  public void setRemindDate(LocalDate remindDate) { this.remindDate = remindDate; }
+  public LocalTime getRemindTime() { return remindTime; }
+  public void setRemindTime(LocalTime remindTime) { this.remindTime = remindTime; }
   public User getUser() { return user; }
   public void setUser(User user) { this.user = user; }
   public LocalDateTime getCreatedAt() { return createdAt; }

@@ -4,6 +4,9 @@ public interface TaskRepository extends JpaRepository<Task, Long>{
   @EntityGraph(attributePaths = {"assignedTo","createdBy"})
   List<Task> findByAssignedToId(Long userId);
 
+  @EntityGraph(attributePaths = {"assignedTo","createdBy"})
+  List<Task> findByCreatedById(Long userId);
+
   @Override
   @EntityGraph(attributePaths = {"assignedTo","createdBy"})
   Optional<Task> findById(Long id);

@@ -1,8 +1,10 @@
 package com.edupilot.controller;
 
-import com.edupilot.entity.TimetableEntry;
+import com.edupilot.dto.TimetableEntryDTO;
+import com.edupilot.dto.TimetableEntryRequest;
 import com.edupilot.repository.UserRepository;
 import com.edupilot.service.TimetableService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -25,20 +27,20 @@ public class TimetableController {
     }
 
     @GetMapping("/student/{studentId}")
-    public ResponseEntity<List<TimetableEntry>> getStudentTimetable(@PathVariable Long studentId) {
+    public ResponseEntity<List<TimetableEntryDTO>> getStudentTimetable(@PathVariable Long studentId) {
         return ResponseEntity.ok(timetableService.getStudentTimetable(studentId));
     }
 
     @PostMapping
     @PreAuthorize("hasAnyRole('TEACHER','ADMIN')")
-    public ResponseEntity<TimetableEntry> create(@RequestBody TimetableEntry entry) {
-        return ResponseEntity.ok(timetableService.create(entry));
+    public ResponseEntity<TimetableEntryDTO> create(@Valid @RequestBody TimetableEntryRequest request) {
+        return ResponseEntity.ok(timetableService.create(request));
     }
 
     @PostMapping("/student/{studentId}/self")
-    public ResponseEntity<TimetableEntry> createForStudent(
+    public ResponseEntity<TimetableEntryDTO> createForStudent(
             @PathVariable Long studentId,
-            @RequestBody TimetableEntry entry,
+            @Valid @RequestBody TimetableEntryRequest request,
             Principal principal
     ) {
         var user = userRepository.findByEmail(principal.getName())
@@ -46,8 +48,7 @@ public class TimetableController {
         if (!user.getId().equals(studentId)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Not your user id");
         }
-        entry.setStudent(user);
-        return ResponseEntity.ok(timetableService.create(entry));
+        return ResponseEntity.ok(timetableService.createForStudent(studentId, request));
     }
 
     @DeleteMapping("/student/{studentId}/slot")

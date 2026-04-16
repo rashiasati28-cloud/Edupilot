@@ -1,7 +1,7 @@
 package com.edupilot.controller;
 
+import com.edupilot.dto.ReminderDTO;
 import com.edupilot.dto.ReminderRequest;
-import com.edupilot.dto.ReminderResponse;
 import com.edupilot.service.ReminderService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -27,17 +27,17 @@ public class ReminderController {
   }
 
   @PostMapping
-  public ResponseEntity<ReminderResponse> create(@Valid @RequestBody ReminderRequest request) {
+  public ResponseEntity<ReminderDTO> create(@Valid @RequestBody ReminderRequest request) {
     return ResponseEntity.status(HttpStatus.CREATED).body(reminderService.create(request));
   }
 
   @GetMapping("/user/{userId}")
-  public ResponseEntity<List<ReminderResponse>> getByUser(@PathVariable Long userId) {
+  public ResponseEntity<List<ReminderDTO>> getByUser(@PathVariable Long userId) {
     return ResponseEntity.ok(reminderService.getByUserId(userId));
   }
 
   @GetMapping("/upcoming/{userId}")
-  public ResponseEntity<List<ReminderResponse>> getUpcoming(@PathVariable Long userId) {
+  public ResponseEntity<List<ReminderDTO>> getUpcoming(@PathVariable Long userId) {
     return ResponseEntity.ok(reminderService.getUpcomingByUserId(userId));
   }
 

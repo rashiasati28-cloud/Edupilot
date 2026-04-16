@@ -1,6 +1,10 @@
 package com.edupilot.entity;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*; import java.time.LocalDateTime; import java.util.*;
 @Entity @Table(name = "users")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class User {
   @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
   @Column(nullable=false) private String fullName;
@@ -8,6 +12,7 @@ public class User {
   @Enumerated(EnumType.STRING)
   @Column(nullable = false, length = 20, columnDefinition = "VARCHAR(20) DEFAULT 'STUDENT'")
   private RoleType role = RoleType.STUDENT;
+  @JsonIgnore
   private String password; private boolean enabled=true;
   @Column(nullable=false) private LocalDateTime createdAt=LocalDateTime.now();
   @ManyToMany(fetch = FetchType.EAGER) @JoinTable(name="user_roles",joinColumns=@JoinColumn(name="user_id"),inverseJoinColumns=@JoinColumn(name="role_id"))
